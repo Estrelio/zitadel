@@ -14,9 +14,9 @@ describe("setLanguageCookie", () => {
   });
 
   test("sets a supported language", async () => {
-    await setLanguageCookie("de");
+    await setLanguageCookie("zh");
 
-    expect(setCookie).toHaveBeenCalledWith("de");
+    expect(setCookie).toHaveBeenCalledWith("zh");
   });
 
   test("ignores a value that is not a supported language", async () => {
