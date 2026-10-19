@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FieldValues, useForm } from "react-hook-form";
 import { Alert, AlertType } from "./alert";
-import { AuthenticationMethod, AuthenticationMethodRadio, methods } from "./authentication-method-radio";
+import { AuthenticationMethod, AuthenticationMethodRadio } from "./authentication-method-radio";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
 import { TextInput } from "./input";
@@ -59,7 +59,7 @@ export function RegisterForm({
   const t = useTranslations("register");
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [selected, setSelected] = useState<AuthenticationMethod>(methods[0]);
+  const [selected, setSelected] = useState<AuthenticationMethod>(AuthenticationMethod.Password);
   const [error, setError] = useState<string>("");
 
   const router = useRouter();
@@ -194,7 +194,7 @@ export function RegisterForm({
             onClick={handleSubmit((values) => {
               const usePasswordToContinue: boolean =
                 loginSettings?.allowLocalAuthentication && loginSettings?.passkeysType == PasskeysType.ALLOWED
-                  ? !(selected === methods[0]) // choose selection if both available
+                  ? selected === AuthenticationMethod.Password // choose selection if both available
                   : !!loginSettings?.allowLocalAuthentication; // if password is chosen
               // set password as default if only password is allowed
               return submitAndContinue(values, usePasswordToContinue);
