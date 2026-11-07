@@ -48,4 +48,9 @@ describe("PasswordForm", () => {
       expect.objectContaining({ loginName: "test@example.com", requestId: "oidc_123" }),
     );
   });
+
+  test("should mark the password input for current-password AutoFill", () => {
+    const { getByTestId } = render(<PasswordForm loginSettings={undefined} loginName="test@example.com" />);
+    expect(getByTestId("password-text-input")).toHaveAttribute("autocomplete", "current-password");
+  });
 });
